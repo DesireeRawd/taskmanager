@@ -1,0 +1,200 @@
+
+/* GENERAL PAGE STYLE */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #eaf4f7;
+    color: #49382e;
+    margin: 0;
+    padding: 30px;
+}
+
+/* HEADER */
+header {
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #6f4e37, #98765a);
+    color: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(73, 56, 46, 0.15);
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0 0 10px 0;
+    color: #ffffff;
+}
+
+header p {
+    font-size: 16px;
+    color: #f3e9df;
+    margin: 0;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* WHITE CARDS */
+.card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(73, 56, 46, 0.08);
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #d9e9ee;
+}
+
+/* SECTION HEADINGS */
+h2 {
+    color: #6f4e37;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* FORM LAYOUT */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+/* INPUT LABELS */
+label {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    color: #725b49;
+    gap: 8px;
+}
+
+/* INPUT FIELDS */
+input, select {
+    padding: 12px;
+    border: 1px solid #cbdfe6;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f8fcfd;
+    color: #49382e;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* INPUT FOCUS */
+input:focus, select:focus {
+    border-color: #78b8d0;
+    box-shadow: 0 0 0 3px rgba(120, 184, 208, 0.2);
+}
+
+/* COLOR PICKER */
+input[type="color"] {
+    width: 100%;
+    height: 43px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+/* SAVE BUTTON */
+button {
+    background-color: #78b8d0;
+    color: #ffffff;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #6f4e37;
+    transform: translateY(-2px);
+}
+
+/* TASK LIST */
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+/* INDIVIDUAL TASK CARDS */
+.task {
+    background-color: #f5fafb;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #d9e9ee;
+    box-shadow: 0 3px 10px rgba(73, 56, 46, 0.06);
+    transition: 0.3s;
+}
+
+.task:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(73, 56, 46, 0.12);
+}
+
+.task h4 {
+    color: #6f4e37;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.task p {
+    color: #77695f;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* TASK STATUS */
+.status {
+    display: inline-block;
+    background-color: #dceff5;
+    color: #477f96;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* TASK DATE AND BUDGET */
+.date-budget {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #d9e9ee;
+    font-size: 13px;
+    color: #725b49;
+}
+
+/* MOBILE FRIENDLY */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    header {
+        padding: 22px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
