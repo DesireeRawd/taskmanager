@@ -1,7 +1,16 @@
 
-function saveTask()
-{
-    // 1. Read values from the form
+// Server address
+const ServerName = "https://106api-b0bnggbsgnezbzcz.westus3-01.azurewebsites.net/api/tasks";
+
+// 1. SAVE A NEW TASK
+function saveTask() {
+
+    // Check that the required title is entered
+    if (!$("#taskForm")[0].reportValidity()) {
+        return;
+    }
+
+    // Get values from the HTML form
     const title = $("#txtTitle").val();
     const desc = $("#txtDescription").val();
     const color = $("#selColor").val();
@@ -9,97 +18,139 @@ function saveTask()
     const status = $("#selStatus").val();
     const budget = $("#numBudget").val();
 
-    // 2. Validate the form
-    if (title === "") {
-        alert("Please enter a task title.");
-        return;
-    }
+    // Create a Task object using our class
+    const taskToSave = new Task(
+        title,
+        desc,
+        color,
+        date,
+        status,
+        budget
+    );
 
-    if (date === "") {
-        alert("Please select a date.");
-        return;
-    }
+    console.log("Task Object:", taskToSave);
 
-    if (budget === "" || Number(budget) < 0) {
-        alert("Please enter a valid budget.");
-        return;
-    }
+    // Prepare the information for the server
+    const taskData = {
+        title: taskToSave.title,
+        desc: taskToSave.description,
+        color: taskToSave.color,
+        date: taskToSave.date,
+        status: taskToSave.status,
+        budget: Number(taskToSave.budget) || 0
+    };
 
-    // 3. Create an object using our class
-    const taskToSave = new Task(title, desc, color, date, status, budget);
+    // Send the task to the server using POST
+    $.ajax({
+        type: "POST",
+        url: ServerName,
+        data: JSON.stringify(taskData),
+        contentType: "application/json",
 
-    console.log(taskToSave);
+        success: function(created) {
+            console.log("Task saved successfully:", created);
 
-    // 4. Display the task
-    displayTask(taskToSave);
+            // Clear the form
+            $("#taskForm")[0].reset();
 
-    // 5. Clear the form
-    $("#taskForm")[0].reset();
+            // Reload the task list
+            loadTask();
+        },
+
+        error: function(error) {
+            console.log("Error saving task:", error);
+            alert("Unable to save your task. Please try again.");
+        }
+    });
 }
 
 
-// API Server
-const ServerName = "https://106api-b0bnggbsgnezbzcz.westus3-01.azurewebsites.net/api/tasks";
+// 2. LOAD ALL TASKS FROM THE SERVER
+function loadTask() {
 
-
-// Load existing tasks
-function loadTasks()
-{
     $.ajax({
         type: "GET",
         url: ServerName,
         dataType: "json",
 
         success: function(data) {
-            console.log(data);
 
-            if (Array.isArray(data)) {
-                data.forEach(function(task) {
-                    displayTask(task);
-                });
+            console.log("Tasks received:", data);
+
+            // Clear the old task list first
+            $(".list").empty();
+
+            // Display every task received from the server
+            for (let i = 0; i < data.length; i++) {
+                displayTask(data[i]);
             }
         },
 
-        error: function(fail) {
-            console.log("Could not load tasks:", fail);
+        error: function(error) {
+            console.log("Error loading tasks:", error);
         }
     });
 }
 
 
-// Display tasks on the screen
-function displayTask(task)
-{
-    let syntax = `
-        <div class="task" style="border-left: 8px solid ${task.color}">
-            <div class="info">
-                <h4>${task.title}</h4>
-                <p>${task.description || task.desc || ""}</p>
-            </div>
+// 3. DISPLAY A TASK ON THE SCREEN
+function displayTask(task) {
 
-            <label class="status">${task.status}</label>
+    // Support either property name returned by the server
+    const description = task.desc || task.description || "";
 
-            <div class="date-budget">
-                <label>Due: ${task.date}</label>
-                <label>Budget: $${task.budget}</label>
-            </div>
-        </div>
-    `;
+    // Create the task card
+    const card = $("<div>")
+        .addClass("task")
+        .css("border-left", "6px solid " + (task.color || "#78b8d0"));
 
-    $("#list").append(syntax);
+    // Task title
+    $("<h4>")
+        .text(task.title)
+        .appendTo(card);
+
+    // Task description
+    $("<p>")
+        .text(description)
+        .appendTo(card);
+
+    // Task status
+    $("<label>")
+        .addClass("status")
+        .text(task.status)
+        .appendTo(card);
+
+    // Date and budget section
+    const details = $("<div>")
+        .addClass("date-budget");
+
+    $("<label>")
+        .text("Due: " + (task.date || "No date selected"))
+        .appendTo(details);
+
+    $("<label>")
+        .text("Budget: $" + (task.budget ?? 0))
+        .appendTo(details);
+
+    details.appendTo(card);
+
+    // Add the completed card to the task list
+    $(".list").append(card);
 }
 
 
-// Initialize the application
-function init()
-{
-    console.log("hello from the init!");
+// 4. INITIALIZE THE APPLICATION
+function init() {
 
+    console.log("Task Manager is ready!");
+
+    // Connect the Save Task button
     $("#btnSave").click(saveTask);
 
-    loadTasks();
+    // Load saved tasks when the page opens
+    loadTask();
 }
 
 
-// Start the application
-window.onload = init;
+// Wait until the page is ready
+$(document).ready(init);
